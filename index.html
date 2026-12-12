@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>ONEXOX 经销商助手 (MY1612)</title>
+  <title>ONEXOX 拍证助手 (MY1612)</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -17,7 +17,6 @@
       --danger: #ef4444;
       --text: #f4f4f5;
       --muted: #a1a1aa;
-      --input-bg: #18181b;
     }
 
     * {
@@ -30,7 +29,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 36px;
     }
 
     header {
@@ -63,14 +62,14 @@
       font-size: 12px;
     }
 
-    .btn-mini {
-      background: #1f1f23;
-      color: #e4e4e7;
-      border: 1px solid #3f3f46;
-      padding: 6px 10px;
+    .btn-clear {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -92,7 +91,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .step-title {
@@ -117,7 +116,7 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
-      margin: 0 0 12px 0;
+      margin: 0 0 14px 0;
     }
 
     .ic-grid {
@@ -205,44 +204,32 @@
       cursor: pointer;
     }
 
-    .btn-primary {
-      width: 100%;
-      background: var(--primary);
-      color: #000;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-green {
-      width: 100%;
-      background: var(--accent);
-      color: #000;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
     .btn-outline {
       width: 100%;
       background: transparent;
       color: var(--primary);
       border: 1px dashed var(--primary);
-      padding: 10px;
+      padding: 11px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
-    /* 全屏直连相机取景器 */
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #000;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 全屏直连摄像头取景器 */
     #cameraModal {
       display: none;
       position: fixed;
@@ -258,8 +245,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(0,0,0,0.7);
+      background: rgba(0, 0, 0, 0.75);
       z-index: 2;
+    }
+
+    .btn-close-cam {
+      background: #27272a;
+      color: #fff;
+      border: 1px solid #3f3f46;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .cam-stage {
@@ -289,12 +287,12 @@
     }
 
     .cam-bottom {
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      background: rgba(0,0,0,0.85);
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.85);
       z-index: 2;
     }
 
@@ -310,40 +308,6 @@
     .shutter-btn:active {
       transform: scale(0.92);
     }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.88);
-      z-index: 90;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .modal-content {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      max-width: 520px;
-      margin: 24px auto;
-    }
-
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    input {
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid #3f3f46;
-      color: #fff;
-      padding: 11px;
-      border-radius: 10px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     #toast {
       position: fixed;
@@ -371,28 +335,25 @@
 
 <header>
   <div class="brand">
-    <span>ONEXOX 现场助手</span>
+    <span>ONEXOX 拍证助手</span>
     <span class="badge">MY1612</span>
   </div>
-  <div style="display:flex; gap:6px;">
-    <button type="button" class="btn-mini" onclick="openVault()">🔒 本机地址</button>
-    <button type="button" class="btn-mini" style="color:#ef4444;" onclick="clearPhotos()">清照片</button>
-  </div>
+  <button type="button" class="btn-clear" onclick="clearPhotos()">清空预览</button>
 </header>
 
 <div id="toast">提示</div>
 
 <div class="container">
 
-  <!-- 步骤 1：网页直连后置摄像头拍身份证 -->
+  <!-- 第一步：直连相机高清拍身份证（自动 < 2MB） -->
   <div class="card">
     <div class="step-header">
       <div class="step-title">
         <span class="step-num">STEP 1</span>
-        <span>直连相机拍身份证 (自动 &lt; 2MB)</span>
+        <span>高清拍身份证 (自动压缩 &lt; 2MB)</span>
       </div>
     </div>
-    <p class="desc">直接调用后置摄像头取景（不经过文件管理器），拍照后自动压至 <b>&lt; 2MB</b> 并存入手机 <b>Download</b> 文件夹。</p>
+    <p class="desc">点击相机图标直接调用后置摄像头取景，拍照后自动保持文字清晰并压至 <b>&lt; 2MB</b> 存入手机 <b>Download</b> 文件夹。</p>
 
     <div class="ic-grid">
       <div>
@@ -404,7 +365,7 @@
           </div>
           <span class="size-badge" id="size_p_front" style="display:none;"></span>
         </div>
-        <button type="button" class="btn-dl" id="dl_p_front" style="display:none;" onclick="downloadImg('p_front')">重存正面 (&lt;2MB)</button>
+        <button type="button" class="btn-dl" id="dl_p_front" style="display:none;" onclick="downloadImg('p_front')">重新保存正面 (&lt;2MB)</button>
       </div>
 
       <div>
@@ -416,7 +377,7 @@
           </div>
           <span class="size-badge" id="size_p_back" style="display:none;"></span>
         </div>
-        <button type="button" class="btn-dl" id="dl_p_back" style="display:none;" onclick="downloadImg('p_back')">重存背面 (&lt;2MB)</button>
+        <button type="button" class="btn-dl" id="dl_p_back" style="display:none;" onclick="downloadImg('p_back')">重新保存背面 (&lt;2MB)</button>
       </div>
     </div>
 
@@ -424,30 +385,18 @@
     <button type="button" class="btn-outline" onclick="addSuppCam()">+ 添加副线 (Supplementary) 证件拍摄</button>
   </div>
 
-  <!-- 步骤 2：启动官方完整下单流程 -->
+  <!-- 第二步：前往 ONEXOX 官方下单页面 -->
   <div class="card">
     <div class="step-header">
       <div class="step-title">
         <span class="step-num">STEP 2</span>
-        <span>进入官方流程选套餐与主副线</span>
+        <span>打开 ONEXOX 官方办理页面</span>
       </div>
     </div>
-    <p class="desc">进入官网选套餐 → 输入号码设主线 → 到达 <b>Order Summary</b> 页面后，让机主填写个人资料并从 <b>Downloads</b> 选取刚才拍好的 IC 照片。</p>
+    <p class="desc">正常选择套餐与主副线号码，进入 <b>Order Summary</b> 后逐项填写资料，并在身份证上传框中从 <b>Downloads</b> 选取刚才拍好的照片。</p>
     <a href="https://onexox.my/onlinestore/dealer.php?dlr=MY1612" target="_blank" style="text-decoration:none;">
-      <button type="button" class="btn-primary">打开 ONEXOX 官方下单页 (MY1612) →</button>
+      <button type="button" class="btn-primary">打开 ONEXOX 官方入口 (MY1612) →</button>
     </a>
-  </div>
-
-  <!-- 步骤 3：官网最后一步专用“仅填代收地址”书签 -->
-  <div class="card">
-    <div class="step-header">
-      <div class="step-title">
-        <span class="step-num" style="background:var(--accent);">STEP 3</span>
-        <span>官网 Order Summary 仅填代收地址</span>
-      </div>
-    </div>
-    <p class="desc">机主填完资料后接过手机，运行书签并输入 PIN 码，<b>仅填入您的代收地址，绝不覆盖机主资料</b>。</p>
-    <button type="button" class="btn-green" onclick="copyBookmarklet()">📋 复制“PIN码仅填地址”书签脚本</button>
   </div>
 
 </div>
@@ -456,7 +405,7 @@
 <div id="cameraModal">
   <div class="cam-top">
     <span id="camTitle" style="font-weight:700; color:var(--primary); font-size:15px;">对准身份证</span>
-    <button type="button" class="btn-mini" onclick="closeLiveCam()">关闭</button>
+    <button type="button" class="btn-close-cam" onclick="closeLiveCam()">关闭</button>
   </div>
   <div class="cam-stage">
     <video id="videoStream" autoplay playsinline></video>
@@ -468,41 +417,7 @@
   </div>
 </div>
 
-<!-- 本机保险箱配置弹窗 -->
-<div class="modal" id="vaultModal">
-  <div class="modal-content">
-    <div class="step-header">
-      <div class="step-title">🔒 本机代收地址保险箱</div>
-      <button type="button" class="btn-mini" onclick="closeVault()">关闭</button>
-    </div>
-    <div class="form-group">
-      <label>解锁 PIN 码</label>
-      <input type="tel" id="v_pin" inputmode="numeric" maxlength="6" placeholder="默认 1612" />
-    </div>
-    <div class="form-group">
-      <label>Address Line 1</label>
-      <input type="text" id="v_line1" placeholder="输入代收门牌街道" />
-    </div>
-    <div class="row-2">
-      <div class="form-group">
-        <label>Postcode</label>
-        <input type="text" id="v_postcode" inputmode="numeric" placeholder="25250" />
-      </div>
-      <div class="form-group">
-        <label>City</label>
-        <input type="text" id="v_city" placeholder="Kuantan" />
-      </div>
-    </div>
-    <div class="form-group">
-      <label>State</label>
-      <input type="text" id="v_state" placeholder="Pahang" />
-    </div>
-    <button type="button" class="btn-green" onclick="saveVault()">保存至本机</button>
-  </div>
-</div>
-
 <script>
-  const VAULT_KEY = "xox_dealer_vault_v2";
   const scannedFiles = {};
   let suppIdx = 0;
   let activeStream = null;
@@ -515,7 +430,6 @@
     setTimeout(() => t.classList.remove("show"), 2600);
   }
 
-  // 直接调用后置摄像头（不走 Android 文件管理器）
   async function openLiveCam(key, prefix, titleText) {
     currentTarget = { key, prefix };
     document.getElementById("camTitle").textContent = titleText;
@@ -534,7 +448,7 @@
       video.srcObject = activeStream;
       modal.style.display = "flex";
     } catch (err) {
-      alert("无法直接启动摄像头，请确认浏览器已授予相机权限（点击地址栏左侧锁头图标 -> 权限 -> 允许摄像头）。\n错误信息：" + err.message);
+      alert("无法启动摄像头，请确认浏览器已允许相机权限：\n" + err.message);
     }
   }
 
@@ -559,7 +473,7 @@
 
     const { key, prefix } = currentTarget;
     closeLiveCam();
-    showToast("正在生成高清图片并压至 2MB 以内...");
+    showToast("正在高清压缩至 2MB 以内...");
 
     const maxBytes = 1.85 * 1024 * 1024;
     let q = 0.92;
@@ -579,141 +493,4 @@
           document.getElementById("ov_" + key).style.opacity = "0.75";
 
           const mb = (blob.size / (1024 * 1024)).toFixed(2);
-          const badge = document.getElementById("size_" + key);
-          badge.textContent = `${mb} MB ✓`;
-          badge.style.display = "block";
-          document.getElementById("dl_" + key).style.display = "block";
-
-          downloadImg(key);
-          showToast(`已保存 (${mb} MB) 至 Download 文件夹`);
-        } else {
-          q -= 0.08;
-          attempt();
-        }
-      }, "image/jpeg", q);
-    };
-    attempt();
-  }
-
-  function downloadImg(key) {
-    const item = scannedFiles[key];
-    if (!item) return;
-    const a = document.createElement("a");
-    a.href = item.url;
-    a.download = item.name;
-    a.click();
-  }
-
-  function addSuppCam() {
-    suppIdx++;
-    const i = suppIdx;
-    const div = document.createElement("div");
-    div.style.marginTop = "14px";
-    div.style.paddingTop = "12px";
-    div.style.borderTop = "1px solid #27272a";
-    div.innerHTML = `
-      <div style="font-size:12px; color:#38bdf8; font-weight:700; margin-bottom:8px;">副线 #${i} (Supplementary) 证件</div>
-      <div class="ic-grid">
-        <div>
-          <div class="cam-box" id="box_s${i}_front" onclick="openLiveCam('s${i}_front', 'XOX_Supp${i}_Front', '对准副线${i} IC 正面')">
-            <img class="preview" id="img_s${i}_front" style="display:none;" />
-            <div class="cam-overlay" id="ov_s${i}_front">
-              <svg class="cam-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-              <span class="cam-label">副线${i} IC 正面</span>
-            </div>
-            <span class="size-badge" id="size_s${i}_front" style="display:none;"></span>
-          </div>
-          <button type="button" class="btn-dl" id="dl_s${i}_front" style="display:none;" onclick="downloadImg('s${i}_front')">重存正面 (&lt;2MB)</button>
-        </div>
-        <div>
-          <div class="cam-box" id="box_s${i}_back" onclick="openLiveCam('s${i}_back', 'XOX_Supp${i}_Back', '对准副线${i} IC 背面')">
-            <img class="preview" id="img_s${i}_back" style="display:none;" />
-            <div class="cam-overlay" id="ov_s${i}_back">
-              <svg class="cam-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-              <span class="cam-label">副线${i} IC 背面</span>
-            </div>
-            <span class="size-badge" id="size_s${i}_back" style="display:none;"></span>
-          </div>
-          <button type="button" class="btn-dl" id="dl_s${i}_back" style="display:none;" onclick="downloadImg('s${i}_back')">重存背面 (&lt;2MB)</button>
-        </div>
-      </div>
-    `;
-    document.getElementById("suppArea").appendChild(div);
-  }
-
-  function clearPhotos() {
-    if (!confirm("清空当前屏幕上的证件预览？")) return;
-    Object.keys(scannedFiles).forEach(k => delete scannedFiles[k]);
-    document.getElementById("suppArea").innerHTML = "";
-    suppIdx = 0;
-    ["p_front", "p_back"].forEach(k => {
-      document.getElementById("img_" + k).style.display = "none";
-      document.getElementById("box_" + k).classList.remove("has-img");
-      document.getElementById("size_" + k).style.display = "none";
-      document.getElementById("dl_" + k).style.display = "none";
-    });
-    showToast("已清空预览");
-  }
-
-  function getVault() {
-    try { return JSON.parse(localStorage.getItem(VAULT_KEY)); } catch (e) { return null; }
-  }
-
-  function openVault() {
-    const v = getVault();
-    if (v) {
-      if (prompt("输入 PIN 码查看/修改本机地址：") !== v.pin) {
-        showToast("PIN 码错误");
-        return;
-      }
-      document.getElementById("v_pin").value = v.pin;
-      document.getElementById("v_line1").value = v.line1;
-      document.getElementById("v_postcode").value = v.postcode;
-      document.getElementById("v_city").value = v.city;
-      document.getElementById("v_state").value = v.state;
-    } else {
-      document.getElementById("v_pin").value = "1612";
-    }
-    document.getElementById("vaultModal").style.display = "block";
-  }
-
-  function closeVault() {
-    document.getElementById("vaultModal").style.display = "none";
-  }
-
-  function saveVault() {
-    const pin = document.getElementById("v_pin").value.trim();
-    const line1 = document.getElementById("v_line1").value.trim();
-    const postcode = document.getElementById("v_postcode").value.trim();
-    const city = document.getElementById("v_city").value.trim();
-    const state = document.getElementById("v_state").value.trim();
-    if (!pin || !line1 || !postcode || !city || !state) {
-      alert("请填写完整地址与 PIN 码！");
-      return;
-    }
-    localStorage.setItem(VAULT_KEY, JSON.stringify({ pin, line1, postcode, city, state }));
-    closeVault();
-    showToast("已保存至本机保险箱");
-  }
-
-  function copyBookmarklet() {
-    const v = getVault();
-    if (!v) {
-      showToast("请先点击右上角设置本机地址");
-      openVault();
-      return;
-    }
-
-    const code = `javascript:(function(){if(prompt('PIN:')!=='${v.pin}')return;function s(e,v){if(!e)return;e.focus();const d=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value')?.set||Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,'value')?.set;if(d)d.call(e,v);else e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));e.blur();}document.querySelectorAll('input,select').forEach(e=>{const p=(e.placeholder||'').toLowerCase();const n=((e.name||'')+' '+(e.id||'')).toLowerCase();if(p==='address line 1'||n.includes('address1')||n.includes('address_1'))s(e,${JSON.stringify(v.line1)});else if(p==='city'||n.includes('city'))s(e,${JSON.stringify(v.city)});else if(p==='postcode'||n.includes('postcode'))s(e,${JSON.stringify(v.postcode)});else if(e.tagName==='SELECT'&&(n.includes('state')||Array.from(e.options).some(o=>o.text.includes('Select State')))){const o=Array.from(e.options).find(x=>x.text.toLowerCase().includes(${JSON.stringify(v.state.toLowerCase())}));if(o)s(e,o.value);}});alert('已仅填入代收地址，未覆盖机主资料！');})();`;
-
-    navigator.clipboard.writeText(code).then(() => {
-      alert("书签脚本已复制！请粘贴到手机浏览器书签的网址栏中。");
-    });
-  }
-
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
-</script>
-</body>
-</html>
+          const badge = document.getElementById("size_" +
