@@ -1,16 +1,1021 @@
-{
-  "name": "ONEXOX 快速代办注册 (MY1612)",
-  "short_name": "XOX代办",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
-  "orientation": "portrait",
-  "icons": [
-    {
-      "src": "https://onexox.my/favicon.ico",
-      "sizes": "192x192",
-      "type": "image/x-icon"
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ONEXOX 快速代办注册 (MY1612)</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #121214;
+      --card-border: #27272a;
+      --primary: #eab308;
+      --primary-text: #000000;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --input-bg: #18181b;
     }
-  ]
-}
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 110px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .badge {
+      background: rgba(234, 179, 8, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      background: #1f1f23;
+      color: #e4e4e7;
+      border: 1px solid #3f3f46;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #202024;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-tag {
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    label .req {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid #3f3f46;
+      color: var(--text);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    input[readonly].locked-addr {
+      background: #0d1612;
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .cam-box {
+      position: relative;
+      background: #18181b;
+      border: 2px dashed #3f3f46;
+      border-radius: 12px;
+      aspect-ratio: 1.586 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .cam-box.has-img {
+      border-style: solid;
+      border-color: var(--accent);
+    }
+
+    .cam-box img.preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .cam-overlay {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 10px;
+    }
+
+    .cam-icon {
+      width: 36px;
+      height: 36px;
+      fill: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .cam-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .size-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      z-index: 3;
+      background: rgba(16, 185, 129, 0.92);
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .btn-dl-mini {
+      margin-top: 6px;
+      width: 100%;
+      background: #27272a;
+      color: #fff;
+      border: 1px solid #3f3f46;
+      padding: 7px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-del-line {
+      background: transparent;
+      border: 1px solid #3f3f46;
+      color: var(--danger);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-add-supp {
+      width: 100%;
+      background: rgba(234, 179, 8, 0.12);
+      color: var(--primary);
+      border: 1px dashed var(--primary);
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .btn-dealer-addr {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-dealer-addr:active {
+      transform: scale(0.98);
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(12, 12, 14, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--card-border);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 10px;
+      z-index: 60;
+    }
+
+    .btn-secondary {
+      background: #27272a;
+      color: #fff;
+      border: 1px solid #3f3f46;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: var(--primary-text);
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #27272a;
+      color: #fff;
+      border: 1px solid var(--primary);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 90;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 560px;
+      margin: 20px auto;
+    }
+
+    pre {
+      background: #000;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #e4e4e7;
+      white-space: pre-wrap;
+      word-break: break-all;
+      border: 1px solid #27272a;
+    }
+
+    .security-note {
+      font-size: 12px;
+      color: #a1a1aa;
+      background: #18181b;
+      padding: 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>ONEXOX 快速注册</span>
+    <span class="badge">DLR: MY1612</span>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn-icon" onclick="openVaultSettings()">🔒 隐私设置</button>
+    <button type="button" class="btn-reset" onclick="resetAll()">清空重填</button>
+  </div>
+</header>
+
+<div id="toast">提示信息</div>
+
+<div class="container">
+  <form id="regForm" autocomplete="off" onsubmit="return false;">
+    <input type="text" style="display:none" autocomplete="username" />
+    <input type="password" style="display:none" autocomplete="new-password" />
+
+    <!-- 第一部分：主线机主资料（由机主手动填写） -->
+    <div class="card" id="principalCard">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-tag">PRINCIPAL</span>
+          <span>主线机主资料 (请机主填写)</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>身份证高清拍摄 (自动高清压缩 &lt; 2MB) <span class="req">*</span></label>
+        <div class="ic-grid">
+          <div>
+            <div class="cam-box" id="box_p_front" onclick="triggerCam('p_front')">
+              <img class="preview" id="img_p_front" style="display:none;" />
+              <div class="cam-overlay" id="ov_p_front">
+                <svg class="cam-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <span class="cam-label">拍 IC 正面 (Front)</span>
+              </div>
+              <span class="size-badge" id="size_p_front" style="display:none;"></span>
+            </div>
+            <input type="file" id="file_p_front" accept="image/*" capture="environment" style="display:none" onchange="handleScan(this, 'p_front', 'Principal_IC_Front')" />
+            <button type="button" class="btn-dl-mini" id="dl_p_front" style="display:none;" onclick="downloadImg('p_front')">保存正面 (&lt;2MB)</button>
+          </div>
+
+          <div>
+            <div class="cam-box" id="box_p_back" onclick="triggerCam('p_back')">
+              <img class="preview" id="img_p_back" style="display:none;" />
+              <div class="cam-overlay" id="ov_p_back">
+                <svg class="cam-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <span class="cam-label">拍 IC 背面 (Back)</span>
+              </div>
+              <span class="size-badge" id="size_p_back" style="display:none;"></span>
+            </div>
+            <input type="file" id="file_p_back" accept="image/*" capture="environment" style="display:none" onchange="handleScan(this, 'p_back', 'Principal_IC_Back')" />
+            <button type="button" class="btn-dl-mini" id="dl_p_back" style="display:none;" onclick="downloadImg('p_back')">保存背面 (&lt;2MB)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>办理类型 <span class="req">*</span></label>
+          <select id="p_type" autocomplete="off">
+            <option value="New Number">新号码 (New Sign Up)</option>
+            <option value="MNP Switch">携号转台 (Switch Now)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>证件类型 (ID Type) <span class="req">*</span></label>
+          <select id="p_idtype" autocomplete="off">
+            <option value="New NRIC">New NRIC (大马卡)</option>
+            <option value="Passport">Passport (护照)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>身份证号 (NRIC) <span class="req">*</span></label>
+          <input type="text" id="p_nric" inputmode="numeric" placeholder="例: 850219065123" maxlength="14" autocomplete="new-password" oninput="autoDobFromNric(this.value, 'p_dob')" />
+        </div>
+        <div class="form-group">
+          <label>出生日期 (DOB) <span class="req">*</span></label>
+          <input type="date" id="p_dob" autocomplete="new-password" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>机主全名 (Full Name 按 IC) <span class="req">*</span></label>
+        <input type="text" id="p_name" placeholder="请输入身份证全名" autocomplete="new-password" />
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>机主邮箱 (Email) <span class="req">*</span></label>
+          <input type="email" id="p_email" placeholder="example@email.com" autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label>备用手机号 (+60) <span class="req">*</span></label>
+          <input type="tel" id="p_phone" inputmode="numeric" placeholder="0123456789" autocomplete="new-password" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>首选语言 <span class="req">*</span></label>
+          <select id="p_lang" autocomplete="off">
+            <option value="English">English</option>
+            <option value="Bahasa Melayu">Bahasa Melayu</option>
+            <option value="Chinese">Chinese</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>目标号码 / 转台旧台</label>
+          <input type="text" id="p_telco" placeholder="如 Maxis / Celcom 或选号" autocomplete="new-password" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二部分：副线动态容器 -->
+    <div id="suppContainer"></div>
+
+    <button type="button" class="btn-add-supp" onclick="addSupplementary()">+ 添加副线 (Add Supplementary Line)</button>
+
+    <!-- 第三部分：收货地址区（机主不填，由经销商验证 PIN 后一键填入） -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-tag" style="background:#10b981;">DELIVERY</span>
+          <span>SIM 卡收货地址 (仅限经销商操作)</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-dealer-addr" onclick="unlockAndFillAddress()">
+        <span>🔐 输入 PIN 填入代收地址 (不覆盖以上资料)</span>
+      </button>
+
+      <div id="addrFields" style="margin-top: 14px; display: none;">
+        <div class="form-group">
+          <label>Address Line 1 <span class="req">*</span></label>
+          <input type="text" id="addr_line1" readonly class="locked-addr" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Postcode <span class="req">*</span></label>
+            <input type="text" id="addr_postcode" readonly class="locked-addr" />
+          </div>
+          <div class="form-group">
+            <label>City <span class="req">*</span></label>
+            <input type="text" id="addr_city" readonly class="locked-addr" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>State <span class="req">*</span></label>
+            <input type="text" id="addr_state" readonly class="locked-addr" />
+          </div>
+          <div class="form-group">
+            <label>Country <span class="req">*</span></label>
+            <input type="text" id="addr_country" readonly class="locked-addr" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="bottom-bar">
+  <button type="button" class="btn-secondary" onclick="downloadAllImages()">批量存 IC 图</button>
+  <button type="button" class="btn-submit" onclick="openSummary()">核对并前往官方提交</button>
+</div>
+
+<!-- 本机隐私地址与 PIN 码配置弹窗（仅保存在本机 localStorage，绝不上传 GitHub） -->
+<div class="modal" id="vaultModal">
+  <div class="modal-content">
+    <div class="card-header">
+      <div class="card-title">🔒 本机代收地址保险箱</div>
+      <button type="button" class="btn-del-line" onclick="closeVaultSettings()">关闭</button>
+    </div>
+    <div class="security-note">
+      安全说明：以下信息仅保存在您当前手机浏览器本地（localStorage），GitHub 公开源码中不包含任何地址或密码。
+    </div>
+    <div class="form-group">
+      <label>解锁 PIN 码 (默认 1612，防机主误触) <span class="req">*</span></label>
+      <input type="tel" id="cfg_pin" inputmode="numeric" maxlength="6" placeholder="设置 4 位数字密码，如 1612" />
+    </div>
+    <div class="form-group">
+      <label>Address Line 1 <span class="req">*</span></label>
+      <input type="text" id="cfg_line1" placeholder="输入您的代收街道门牌" />
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Postcode <span class="req">*</span></label>
+        <input type="text" id="cfg_postcode" inputmode="numeric" placeholder="例: 25250" />
+      </div>
+      <div class="form-group">
+        <label>City <span class="req">*</span></label>
+        <input type="text" id="cfg_city" placeholder="例: Kuantan" />
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>State <span class="req">*</span></label>
+        <input type="text" id="cfg_state" placeholder="例: Pahang" />
+      </div>
+      <div class="form-group">
+        <label>Country <span class="req">*</span></label>
+        <input type="text" id="cfg_country" placeholder="例: Malaysia" />
+      </div>
+    </div>
+    <button type="button" class="btn-dealer-addr" onclick="saveVaultSettings()" style="margin-top:8px;">保存至本机保险箱</button>
+  </div>
+</div>
+
+<!-- 订单数据核对弹窗 -->
+<div class="modal" id="summaryModal">
+  <div class="modal-content">
+    <div class="card-header">
+      <div class="card-title">📋 注册资料核对清单</div>
+      <button type="button" class="btn-del-line" onclick="closeSummary()">关闭</button>
+    </div>
+    <pre id="summaryText"></pre>
+    <div style="display:grid; gap:10px; margin-top:14px;">
+      <button type="button" class="btn-dealer-addr" onclick="copySummary()">一键复制全部资料</button>
+      <a href="https://onexox.my/onlinestore/dealer.php?dlr=MY1612" target="_blank" style="text-decoration:none;">
+        <button type="button" class="btn-submit" style="width:100%;">打开 ONEXOX 官方经销商页面 →</button>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const VAULT_STORAGE_KEY = "xox_dealer_local_vault_v1";
+  const scannedFiles = {};
+  let suppCount = 0;
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  // 读取本机保险箱数据（完全不硬编码在源码中）
+  function getLocalVault() {
+    try {
+      const raw = localStorage.getItem(VAULT_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function openVaultSettings() {
+    const vault = getLocalVault();
+    if (vault) {
+      const check = prompt("请输入当前 PIN 码以修改本机地址设置：");
+      if (check !== vault.pin) {
+        showToast("PIN 码错误，拒绝访问");
+        return;
+      }
+      document.getElementById("cfg_pin").value = vault.pin || "1612";
+      document.getElementById("cfg_line1").value = vault.line1 || "";
+      document.getElementById("cfg_postcode").value = vault.postcode || "";
+      document.getElementById("cfg_city").value = vault.city || "";
+      document.getElementById("cfg_state").value = vault.state || "";
+      document.getElementById("cfg_country").value = vault.country || "Malaysia";
+    } else {
+      document.getElementById("cfg_pin").value = "1612";
+      document.getElementById("cfg_country").value = "Malaysia";
+    }
+    document.getElementById("vaultModal").style.display = "block";
+  }
+
+  function closeVaultSettings() {
+    document.getElementById("vaultModal").style.display = "none";
+  }
+
+  function saveVaultSettings() {
+    const pin = document.getElementById("cfg_pin").value.trim();
+    const line1 = document.getElementById("cfg_line1").value.trim();
+    const postcode = document.getElementById("cfg_postcode").value.trim();
+    const city = document.getElementById("cfg_city").value.trim();
+    const state = document.getElementById("cfg_state").value.trim();
+    const country = document.getElementById("cfg_country").value.trim() || "Malaysia";
+
+    if (!pin || !line1 || !postcode || !city || !state) {
+      alert("请完整填写 PIN 码及所有地址栏位！");
+      return;
+    }
+
+    localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify({
+      pin, line1, postcode, city, state, country
+    }));
+
+    closeVaultSettings();
+    showToast("已安全保存至本机浏览器！");
+  }
+
+  // 经销商专属按钮：验证 PIN 码后仅填入收货地址，绝不覆盖机主任何字段
+  function unlockAndFillAddress() {
+    const vault = getLocalVault();
+    if (!vault) {
+      showToast("首次使用请先设置本机代收地址");
+      openVaultSettings();
+      return;
+    }
+
+    const inputPin = prompt("请输入经销商解锁 PIN 码以填入代收地址：");
+    if (inputPin !== vault.pin) {
+      showToast("PIN 码不正确，地址保持隐藏");
+      return;
+    }
+
+    document.getElementById("addrFields").style.display = "block";
+    document.getElementById("addr_line1").value = vault.line1;
+    document.getElementById("addr_postcode").value = vault.postcode;
+    document.getElementById("addr_city").value = vault.city;
+    document.getElementById("addr_state").value = vault.state;
+    document.getElementById("addr_country").value = vault.country;
+    showToast("验证通过！已仅填入您的代收地址");
+  }
+
+  function triggerCam(key) {
+    document.getElementById("file_" + key).click();
+  }
+
+  async function handleScan(input, key, fileNamePrefix) {
+    const file = input.files[0];
+    if (!file) return;
+
+    showToast("正在高清优化并压缩至 2MB 以内...");
+
+    try {
+      const result = await compressToUnder2MB(file, 1.85 * 1024 * 1024);
+      scannedFiles[key] = {
+        blob: result.blob,
+        url: result.url,
+        name: `${fileNamePrefix}_${Date.now()}.jpg`
+      };
+
+      const imgEl = document.getElementById("img_" + key);
+      imgEl.src = result.url;
+      imgEl.style.display = "block";
+
+      document.getElementById("box_" + key).classList.add("has-img");
+      document.getElementById("ov_" + key).style.opacity = "0.75";
+
+      const sizeMB = (result.blob.size / (1024 * 1024)).toFixed(2);
+      const badge = document.getElementById("size_" + key);
+      badge.textContent = `${sizeMB} MB ✓`;
+      badge.style.display = "block";
+
+      document.getElementById("dl_" + key).style.display = "block";
+      showToast(`高清扫描完成：${sizeMB} MB (< 2MB)`);
+    } catch (err) {
+      alert("图片处理失败，请重试：" + err.message);
+    }
+  }
+
+  function compressToUnder2MB(file, maxBytes) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+
+          let maxDim = 2048;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          ctx.drawImage(img, 0, 0, width, height);
+
+          let quality = 0.92;
+          const attempt = () => {
+            canvas.toBlob((blob) => {
+              if (!blob) return reject(new Error("Canvas 导出失败"));
+              if (blob.size <= maxBytes || quality <= 0.45) {
+                resolve({ blob, url: URL.createObjectURL(blob) });
+              } else {
+                quality -= 0.08;
+                attempt();
+              }
+            }, "image/jpeg", quality);
+          };
+          attempt();
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function downloadImg(key) {
+    const item = scannedFiles[key];
+    if (!item) return;
+    const a = document.createElement("a");
+    a.href = item.url;
+    a.download = item.name;
+    a.click();
+  }
+
+  function downloadAllImages() {
+    const keys = Object.keys(scannedFiles);
+    if (keys.length === 0) {
+      showToast("尚未拍摄任何身份证照片");
+      return;
+    }
+    keys.forEach((k, idx) => {
+      setTimeout(() => downloadImg(k), idx * 350);
+    });
+    showToast(`正在保存 ${keys.length} 张高清压缩身份证照片`);
+  }
+
+  function autoDobFromNric(val, dobInputId) {
+    const clean = val.replace(/\D/g, "");
+    if (clean.length >= 6) {
+      const yy = parseInt(clean.substring(0, 2), 10);
+      const mm = clean.substring(2, 4);
+      const dd = clean.substring(4, 6);
+      const currentYY = new Date().getFullYear() % 100;
+      const fullYear = yy <= currentYY ? 2000 + yy : 1900 + yy;
+      const dobEl = document.getElementById(dobInputId);
+      if (dobEl && parseInt(mm) >= 1 && parseInt(mm) <= 12 && parseInt(dd) >= 1 && parseInt(dd) <= 31) {
+        dobEl.value = `${fullYear}-${mm}-${dd}`;
+      }
+    }
+  }
+
+  function addSupplementary() {
+    suppCount++;
+    const idx = suppCount;
+    const container = document.getElementById("suppContainer");
+    const div = document.createElement("div");
+    div.className = "card";
+    div.id = `supp_card_${idx}`;
+    div.innerHTML = `
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-tag" style="background:#38bdf8;">SUPP #${idx}</span>
+          <span>副线机主资料 (Supplementary)</span>
+        </div>
+        <button type="button" class="btn-del-line" onclick="removeSupp(${idx})">移除</button>
+      </div>
+
+      <div class="form-group">
+        <label>副线身份证高清拍摄 (&lt; 2MB) <span class="req">*</span></label>
+        <div class="ic-grid">
+          <div>
+            <div class="cam-box" id="box_s${idx}_front" onclick="triggerCam('s${idx}_front')">
+              <img class="preview" id="img_s${idx}_front" style="display:none;" />
+              <div class="cam-overlay" id="ov_s${idx}_front">
+                <svg class="cam-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <span class="cam-label">副线${idx} IC 正面</span>
+              </div>
+              <span class="size-badge" id="size_s${idx}_front" style="display:none;"></span>
+            </div>
+            <input type="file" id="file_s${idx}_front" accept="image/*" capture="environment" style="display:none" onchange="handleScan(this, 's${idx}_front', 'Supp${idx}_IC_Front')" />
+            <button type="button" class="btn-dl-mini" id="dl_s${idx}_front" style="display:none;" onclick="downloadImg('s${idx}_front')">保存正面 (&lt;2MB)</button>
+          </div>
+
+          <div>
+            <div class="cam-box" id="box_s${idx}_back" onclick="triggerCam('s${idx}_back')">
+              <img class="preview" id="img_s${idx}_back" style="display:none;" />
+              <div class="cam-overlay" id="ov_s${idx}_back">
+                <svg class="cam-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <span class="cam-label">副线${idx} IC 背面</span>
+              </div>
+              <span class="size-badge" id="size_s${idx}_back" style="display:none;"></span>
+            </div>
+            <input type="file" id="file_s${idx}_back" accept="image/*" capture="environment" style="display:none" onchange="handleScan(this, 's${idx}_back', 'Supp${idx}_IC_Back')" />
+            <button type="button" class="btn-dl-mini" id="dl_s${idx}_back" style="display:none;" onclick="downloadImg('s${idx}_back')">保存背面 (&lt;2MB)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>副线身份证号 (NRIC) <span class="req">*</span></label>
+          <input type="text" id="s${idx}_nric" inputmode="numeric" placeholder="例: 900101065555" maxlength="14" autocomplete="new-password" oninput="autoDobFromNric(this.value, 's${idx}_dob')" />
+        </div>
+        <div class="form-group">
+          <label>出生日期 (DOB) <span class="req">*</span></label>
+          <input type="date" id="s${idx}_dob" autocomplete="new-password" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>副线机主全名 <span class="req">*</span></label>
+        <input type="text" id="s${idx}_name" placeholder="请输入副线机主全名" autocomplete="new-password" />
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>办理类型</label>
+          <select id="s${idx}_type" autocomplete="off">
+            <option value="New Number">新号码 (New)</option>
+            <option value="MNP Switch">转台 (MNP)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>原电讯商 / 备注号码</label>
+          <input type="text" id="s${idx}_telco" placeholder="如 Digi / U Mobile" autocomplete="new-password" />
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+    showToast(`已添加副线 #${idx}`);
+  }
+
+  function removeSupp(idx) {
+    const el = document.getElementById(`supp_card_${idx}`);
+    if (el) el.remove();
+    delete scannedFiles[`s${idx}_front`];
+    delete scannedFiles[`s${idx}_back`];
+  }
+
+  function openSummary() {
+    const vault = getLocalVault();
+    const addrLine1 = document.getElementById("addr_line1").value || (vault ? vault.line1 : "未设置");
+    const addrPost = document.getElementById("addr_postcode").value || (vault ? vault.postcode : "");
+    const addrCity = document.getElementById("addr_city").value || (vault ? vault.city : "");
+    const addrState = document.getElementById("addr_state").value || (vault ? vault.state : "");
+    const addrCountry = document.getElementById("addr_country").value || (vault ? vault.country : "");
+
+    let text = `=== ONEXOX 经销商订单核对 (DLR: MY1612) ===\n\n`;
+    text += `【主线 PRINCIPAL】\n`;
+    text += `办理类型: ${document.getElementById("p_type").value}\n`;
+    text += `全名: ${document.getElementById("p_name").value || "-"}\n`;
+    text += `证件 (${document.getElementById("p_idtype").value}): ${document.getElementById("p_nric").value || "-"}\n`;
+    text += `出生日期: ${document.getElementById("p_dob").value || "-"}\n`;
+    text += `Email: ${document.getElementById("p_email").value || "-"}\n`;
+    text += `备用电话: ${document.getElementById("p_phone").value || "-"}\n`;
+    text += `首选语言: ${document.getElementById("p_lang").value}\n`;
+    text += `号码/原台: ${document.getElementById("p_telco").value || "-"}\n`;
+    text += `IC 照片: 正面[${scannedFiles['p_front'] ? '已就绪' : '未拍'}] / 背面[${scannedFiles['p_back'] ? '已就绪' : '未拍'}]\n\n`;
+
+    const suppCards = document.querySelectorAll("[id^='supp_card_']");
+    suppCards.forEach((card, i) => {
+      const id = card.id.replace("supp_card_", "");
+      text += `【副线 SUPPLEMENTARY #${i + 1}】\n`;
+      text += `全名: ${document.getElementById(`s${id}_name`).value || "-"}\n`;
+      text += `NRIC: ${document.getElementById(`s${id}_nric`).value || "-"}\n`;
+      text += `出生日期: ${document.getElementById(`s${id}_dob`).value || "-"}\n`;
+      text += `类型/原台: ${document.getElementById(`s${id}_type`).value} (${document.getElementById(`s${id}_telco`).value || "-"})\n`;
+      text += `IC 照片: 正面[${scannedFiles[`s${id}_front`] ? '已就绪' : '未拍'}] / 背面[${scannedFiles[`s${id}_back`] ? '已就绪' : '未拍'}]\n\n`;
+    });
+
+    text += `【SIM 卡代收地址 (DELIVERY ADDRESS)】\n`;
+    text += `${addrLine1}\n`;
+    text += `${addrPost} ${addrCity}, ${addrState}, ${addrCountry}\n`;
+
+    document.getElementById("summaryText").textContent = text;
+    document.getElementById("summaryModal").style.display = "block";
+  }
+
+  function closeSummary() {
+    document.getElementById("summaryModal").style.display = "none";
+  }
+
+  function copySummary() {
+    const txt = document.getElementById("summaryText").textContent;
+    navigator.clipboard.writeText(txt).then(() => {
+      showToast("全部资料已复制到剪贴板！");
+    });
+  }
+
+  function resetAll() {
+    if (!confirm("确定清空当前所有客户资料与照片，准备下一位客户吗？")) return;
+    document.getElementById("regForm").reset();
+    document.getElementById("suppContainer").innerHTML = "";
+    document.getElementById("addrFields").style.display = "none";
+    Object.keys(scannedFiles).forEach(k => delete scannedFiles[k]);
+    ["p_front", "p_back"].forEach(k => {
+      document.getElementById("img_" + k).style.display = "none";
+      document.getElementById("box_" + k).classList.remove("has-img");
+      document.getElementById("size_" + k).style.display = "none";
+      document.getElementById("dl_" + k).style.display = "none";
+    });
+    suppCount = 0;
+    showToast("已彻底清空，可接待下一位客户");
+  }
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+</script>
+</body>
+</html>
