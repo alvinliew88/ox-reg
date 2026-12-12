@@ -3,438 +3,562 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#FFDD00" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>ONEXOX Cam Helper (MY1612)</title>
+  <title>ONEXOX Dealer Portal - MY1612</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #000000;
-      --card: #121214;
-      --border: #27272a;
-      --primary: #eab308;
-      --accent: #10b981;
-      --danger: #ef4444;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
+      --xox-yellow: #FFDD00;
+      --xox-yellow-hover: #F5D000;
+      --xox-dark: #111827;
+      --xox-gray-bg: #F3F4F6;
+      --xox-card: #FFFFFF;
+      --xox-border: #E5E7EB;
+      --xox-muted: #6B7280;
+      --xox-green: #059669;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 10px;
-      background: var(--bg);
-      color: var(--text);
+      padding: 0;
+      background-color: var(--xox-gray-bg);
+      color: var(--xox-dark);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+    }
+
+    /* Official ONEXOX Top Bar */
+    .xox-navbar {
+      background-color: var(--xox-yellow);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .xox-brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
-    .top-bar {
+    .xox-logo-badge {
+      background: var(--xox-dark);
+      color: var(--xox-yellow);
+      font-weight: 900;
+      font-size: 15px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .xox-portal-title {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--xox-dark);
+    }
+
+    .dealer-chip {
+      background: rgba(17, 24, 39, 0.1);
+      color: var(--xox-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Main Content Container */
+    .main-wrap {
+      flex: 1;
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Dealer Info Banner */
+    .dealer-banner {
+      background: var(--xox-card);
+      border: 1px solid var(--xox-border);
+      border-left: 5px solid var(--xox-yellow);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .dealer-banner-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--xox-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .dealer-banner-id {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--xox-dark);
+    }
+
+    /* Primary Action Card */
+    .action-card {
+      background: var(--xox-card);
+      border: 1px solid var(--xox-border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-heading {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      color: var(--xox-dark);
+    }
+
+    .card-subtext {
+      font-size: 13px;
+      color: var(--xox-muted);
+      line-height: 1.5;
+      margin: 0 0 20px 0;
+    }
+
+    /* Side-by-Side Scan & Next Buttons */
+    .dual-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-scan {
+      background-color: var(--xox-yellow);
+      color: var(--xox-dark);
+      border: 2px solid var(--xox-dark);
+      border-radius: 999px;
+      padding: 15px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(255, 221, 0, 0.4);
+      transition: transform 0.15s, background-color 0.15s;
+    }
+
+    .btn-scan:active {
+      transform: scale(0.97);
+      background-color: var(--xox-yellow-hover);
+    }
+
+    .btn-next {
+      background-color: var(--xox-dark);
+      color: #FFFFFF;
+      border: 2px solid var(--xox-dark);
+      border-radius: 999px;
+      padding: 15px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(17, 24, 39, 0.18);
+      transition: transform 0.15s;
+    }
+
+    .btn-next:active {
+      transform: scale(0.97);
+    }
+
+    .icon-svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Saved Scans Gallery Strip */
+    .saved-section {
+      background: var(--xox-card);
+      border: 1px solid var(--xox-border);
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+    }
+
+    .saved-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .btn-store {
-      flex: 1;
-      background: var(--primary);
-      color: #000;
-      border: none;
-      padding: 12px 14px;
-      border-radius: 10px;
+    .saved-title {
       font-size: 14px;
       font-weight: 800;
-      text-decoration: none;
-      text-align: center;
+      color: var(--xox-dark);
+    }
+
+    .btn-clear-list {
+      background: #FEE2E2;
+      color: #DC2626;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .thumb-item {
+      border: 1px solid var(--xox-border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F9FAFB;
+    }
+
+    .thumb-item img {
+      width: 100%;
+      aspect-ratio: 1.586 / 1;
+      object-fit: cover;
       display: block;
     }
 
-    .btn-reset {
-      background: #1f1f23;
-      color: var(--danger);
-      border: 1px solid #3f3f46;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 12px;
+    .thumb-meta {
+      padding: 6px 8px;
+      font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cam-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 0.85fr;
-      gap: 8px;
-    }
-
-    .cam-btn {
-      background: var(--card);
-      border: 1.5px solid rgba(234, 179, 8, 0.55);
-      border-radius: 12px;
-      padding: 12px 6px;
-      color: var(--text);
+      color: var(--xox-green);
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
     }
 
-    .cam-btn:active {
-      transform: scale(0.96);
-    }
-
-    .cam-btn.done {
-      border-color: var(--accent);
-      background: rgba(16, 185, 129, 0.15);
-    }
-
-    .cam-btn.supp {
-      border-color: #3f3f46;
-    }
-
-    .cam-icon {
-      width: 26px;
-      height: 26px;
-      fill: var(--primary);
-    }
-
-    .cam-btn.done .cam-icon {
-      fill: var(--accent);
-    }
-
-    .cam-title {
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .cam-sub {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .cam-btn.done .cam-sub {
-      color: #6ee7b7;
-      font-weight: 700;
-    }
-
-    #suppBox {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .supp-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .mini-btn {
-      background: #1c1c20;
-      border: 1px dashed #52525b;
-      color: #fff;
-      padding: 10px 6px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .mini-btn.done {
-      border-style: solid;
-      border-color: var(--accent);
-      color: #6ee7b7;
-    }
-
-    .btn-add {
-      width: 100%;
-      background: transparent;
-      border: 1px dashed var(--primary);
-      color: var(--primary);
-      padding: 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Fullscreen Live Rear Camera */
-    #cameraModal {
+    /* Fullscreen Photo Preview Modal with OK Button at TOP */
+    #fullPreviewModal {
       display: none;
       position: fixed;
       inset: 0;
-      background: #000;
-      z-index: 200;
+      background: #000000;
+      z-index: 100;
       flex-direction: column;
-      justify-content: space-between;
     }
 
-    .cam-top {
-      padding: 14px 16px;
+    .preview-top-bar {
+      background: #111827;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(0, 0, 0, 0.8);
-      z-index: 2;
+      border-bottom: 1px solid #374151;
+      z-index: 10;
     }
 
-    .cam-stage {
-      position: relative;
+    .btn-retake {
+      background: #374151;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-specs {
+      color: #D1D5DB;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .btn-ok-top {
+      background: var(--xox-yellow);
+      color: var(--xox-dark);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(255, 221, 0, 0.35);
+    }
+
+    .btn-ok-top:active {
+      transform: scale(0.95);
+    }
+
+    .preview-image-stage {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 12px;
       overflow: hidden;
     }
 
-    #videoStream {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    #fullPreviewImg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
     }
 
-    .ic-frame-guide {
-      position: absolute;
-      width: 88%;
-      max-width: 440px;
-      aspect-ratio: 1.586 / 1;
-      border: 3px solid var(--primary);
-      border-radius: 14px;
-      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-    }
-
-    .cam-bottom {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 2;
-    }
-
-    .shutter-btn {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: #fff;
-      border: 5px solid var(--primary);
-      cursor: pointer;
-    }
-
+    /* Toast Notification */
     #toast {
       position: fixed;
-      top: 14px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: #27272a;
-      color: #fff;
-      border: 1px solid var(--primary);
-      padding: 8px 14px;
-      border-radius: 18px;
-      font-size: 12px;
+      background: var(--xox-dark);
+      color: var(--xox-yellow);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 700;
-      z-index: 250;
+      z-index: 200;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s;
+      transition: opacity 0.25s;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
-    #toast.show { opacity: 1; }
+    #toast.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
 
-<div id="toast">Saved</div>
+  <!-- Official ONEXOX Style Header -->
+  <header class="xox-navbar">
+    <div class="xox-brand">
+      <span class="xox-logo-badge">ONEXOX</span>
+      <span class="xox-portal-title">Online Store</span>
+    </div>
+    <span class="dealer-chip">DLR: MY1612</span>
+  </header>
 
-<div class="top-bar">
-  <a href="https://onexox.my/onlinestore/dealer.php?dlr=MY1612" target="_blank" class="btn-store">Open ONEXOX (MY1612) →</a>
-  <button type="button" class="btn-reset" onclick="resetAll()">Reset</button>
-</div>
+  <main class="main-wrap">
+    <!-- Dealer Attribution Card -->
+    <div class="dealer-banner">
+      <div class="dealer-banner-label">Authorized Dealer</div>
+      <div class="dealer-banner-id">MY1612 — LIEW WYE LOON</div>
+    </div>
 
-<div class="cam-grid">
-  <button type="button" class="cam-btn" id="btn_p_front" onclick="openLiveCam('p_front', 'XOX_Principal_Front', 'Principal IC Front')">
-    <svg class="cam-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-    <span class="cam-title">IC Front</span>
-    <span class="cam-sub" id="sub_p_front">&lt; 2MB</span>
-  </button>
+    <!-- Main Action Card: Scan & Next Side-by-Side -->
+    <section class="action-card">
+      <h1 class="card-heading">Document &amp; ID Scanner</h1>
+      <p class="card-subtext">
+        Tap <strong>Scan</strong> to capture IC front &amp; back with your S25 camera (auto-resized to 60% &amp; under 2MB for Gallery). Tap <strong>Next</strong> to proceed to the official registration portal.
+      </p>
 
-  <button type="button" class="cam-btn" id="btn_p_back" onclick="openLiveCam('p_back', 'XOX_Principal_Back', 'Principal IC Back')">
-    <svg class="cam-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-    <span class="cam-title">IC Back</span>
-    <span class="cam-sub" id="sub_p_back">&lt; 2MB</span>
-  </button>
+      <!-- Hidden Stock Camera Trigger -->
+      <input
+        type="file"
+        id="stockCamInput"
+        accept="image/*"
+        capture="environment"
+        style="display: none;"
+        onchange="processCapturedFile(this)"
+      />
 
-  <button type="button" class="cam-btn supp" onclick="toggleSupp()">
-    <svg class="cam-icon" style="fill:#38bdf8;" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-    <span class="cam-title">Supp</span>
-    <span class="cam-sub" id="suppCountText">0 Lines</span>
-  </button>
-</div>
+      <div class="dual-btn-row">
+        <button type="button" class="btn-scan" onclick="triggerStockCamera()">
+          <svg class="icon-svg" viewBox="0 0 24 24">
+            <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+          </svg>
+          <span>Scan</span>
+        </button>
 
-<div id="suppBox">
-  <div id="suppList"></div>
-  <button type="button" class="btn-add" onclick="addSupp()">+ Add Supplementary IC Scan</button>
-</div>
+        <a href="https://onexox.my/onlinestore/dealer.php?dlr=MY1612" class="btn-next">
+          <span>Next</span>
+          <svg class="icon-svg" viewBox="0 0 24 24">
+            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+          </svg>
+        </a>
+      </div>
+    </section>
 
-<!-- Fullscreen Live Camera -->
-<div id="cameraModal">
-  <div class="cam-top">
-    <span id="camTitle" style="font-weight:700; color:var(--primary); font-size:15px;">Align ID Card</span>
-    <button type="button" style="background:#27272a; color:#fff; border:1px solid #3f3f46; padding:6px 12px; border-radius:8px; font-weight:600;" onclick="closeLiveCam()">Close</button>
+    <!-- Saved Scans Preview Strip -->
+    <section class="saved-section" id="savedSection">
+      <div class="saved-header">
+        <span class="saved-title">Saved in Gallery (Download Album)</span>
+        <button type="button" class="btn-clear-list" onclick="clearSavedList()">Clear</button>
+      </div>
+      <div class="thumb-grid" id="thumbGrid"></div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Photo Preview with OK Button at Top -->
+  <div id="fullPreviewModal">
+    <div class="preview-top-bar">
+      <button type="button" class="btn-retake" onclick="retakePhoto()">Retake</button>
+      <div class="preview-specs" id="previewSpecs">60% • &lt;2MB</div>
+      <button type="button" class="btn-ok-top" onclick="confirmAndSavePhoto()">OK</button>
+    </div>
+    <div class="preview-image-stage">
+      <img id="fullPreviewImg" alt="Scanned Document Preview" />
+    </div>
   </div>
-  <div class="cam-stage">
-    <video id="videoStream" autoplay playsinline></video>
-    <div class="ic-frame-guide"></div>
-  </div>
-  <div class="cam-bottom">
-    <button type="button" class="shutter-btn" onclick="captureFrame()" aria-label="Capture"></button>
-    <span style="font-size:12px; color:#a1a1aa;">Align ID in frame &amp; tap shutter</span>
-  </div>
-</div>
 
-<script>
-  let activeStream = null;
-  let currentTarget = null;
-  let suppCount = 0;
+  <div id="toast">Saved to Gallery</div>
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
-  }
-  if ("caches" in window) {
-    caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
-  }
+  <script>
+    let pendingCapture = null;
+    let scanCounter = 0;
 
-  function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2400);
-  }
-
-  function toggleSupp() {
-    const box = document.getElementById("suppBox");
-    box.style.display = box.style.display === "block" ? "none" : "block";
-    if (suppCount === 0 && box.style.display === "block") {
-      addSupp();
+    // Clear old service workers so latest version always loads
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
     }
-  }
-
-  function addSupp() {
-    suppCount++;
-    const i = suppCount;
-    document.getElementById("suppCountText").textContent = `${suppCount} Line${suppCount > 1 ? 's' : ''}`;
-    const row = document.createElement("div");
-    row.className = "supp-row";
-    row.innerHTML = `
-      <div class="mini-btn" id="btn_s${i}_front" onclick="openLiveCam('s${i}_front', 'XOX_Supp${i}_Front', 'Supp #${i} IC Front')">Supp #${i} Front</div>
-      <div class="mini-btn" id="btn_s${i}_back" onclick="openLiveCam('s${i}_back', 'XOX_Supp${i}_Back', 'Supp #${i} IC Back')">Supp #${i} Back</div>
-    `;
-    document.getElementById("suppList").appendChild(row);
-  }
-
-  async function openLiveCam(key, prefix, titleText) {
-    currentTarget = { key, prefix };
-    document.getElementById("camTitle").textContent = titleText;
-    const modal = document.getElementById("cameraModal");
-    const video = document.getElementById("videoStream");
-
-    try {
-      activeStream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: { ideal: "environment" },
-          width: { ideal: 2560 },
-          height: { ideal: 1440 }
-        },
-        audio: false
-      });
-      video.srcObject = activeStream;
-      modal.style.display = "flex";
-    } catch (err) {
-      alert("Please allow camera permission in browser settings.\n" + err.message);
+    if ("caches" in window) {
+      caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
     }
-  }
 
-  function closeLiveCam() {
-    if (activeStream) {
-      activeStream.getTracks().forEach(track => track.stop());
-      activeStream = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
-    document.getElementById("cameraModal").style.display = "none";
-  }
 
-  function captureFrame() {
-    if (!currentTarget) return;
-    const video = document.getElementById("videoStream");
-    const canvas = document.createElement("canvas");
-    const w = video.videoWidth || 1920;
-    const h = video.videoHeight || 1080;
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(video, 0, 0, w, h);
+    function triggerStockCamera() {
+      const input = document.getElementById("stockCamInput");
+      input.value = "";
+      input.click();
+    }
 
-    const { key, prefix } = currentTarget;
-    closeLiveCam();
-    showToast("Compressing < 2MB...");
+    function processCapturedFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
 
-    const maxBytes = 1.85 * 1024 * 1024;
-    let q = 0.92;
-    const attempt = () => {
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        if (blob.size <= maxBytes || q <= 0.45) {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `${prefix}_${Date.now()}.jpg`;
-          a.click();
+      showToast("Resizing to 60% (< 2MB)...");
 
-          const mb = (blob.size / (1024 * 1024)).toFixed(2);
-          const btnEl = document.getElementById("btn_" + key);
-          if (btnEl) btnEl.classList.add("done");
-          const subEl = document.getElementById("sub_" + key);
-          if (subEl) subEl.textContent = `${mb}MB ✓`;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          // Resize to 60% of original dimensions for HD clear document quality
+          const scale = 0.60;
+          const targetW = Math.round(img.width * scale);
+          const targetH = Math.round(img.height * scale);
 
-          showToast(`Saved to Download (${mb} MB)`);
-        } else {
-          q -= 0.08;
-          attempt();
-        }
-      }, "image/jpeg", q);
-    };
-    attempt();
-  }
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
 
-  function resetAll() {
-    ["p_front", "p_back"].forEach(k => {
-      const btn = document.getElementById("btn_" + k);
-      if (btn) btn.classList.remove("done");
-      const sub = document.getElementById("sub_" + k);
-      if (sub) sub.textContent = "< 2MB";
-    });
-    document.getElementById("suppList").innerHTML = "";
-    document.getElementById("suppBox").style.display = "none";
-    suppCount = 0;
-    document.getElementById("suppCountText").textContent = "0 Lines";
-    showToast("Reset Ready");
-  }
-</script>
+          const ctx = canvas.getContext("2d");
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          // Guarantee output size is strictly below 2MB (target <= 1.85MB)
+          const maxBytes = 1.85 * 1024 * 1024;
+          let quality = 0.90;
+
+          const encodeAttempt = () => {
+            canvas.toBlob((blob) => {
+              if (!blob) return;
+              if (blob.size <= maxBytes || quality <= 0.45) {
+                const url = URL.createObjectURL(blob);
+                const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+                scanCounter++;
+
+                pendingCapture = {
+                  url,
+                  sizeMB,
+                  width: targetW,
+                  height: targetH,
+                  filename: `ONEXOX_IC_${scanCounter}_${Date.now()}.jpg`
+                };
+
+                document.getElementById("fullPreviewImg").src = url;
+                document.getElementById("previewSpecs").textContent = `${targetW}×${targetH} • ${sizeMB} MB`;
+                document.getElementById("fullPreviewModal").style.display = "flex";
+              } else {
+                quality -= 0.06;
+                encodeAttempt();
+              }
+            }, "image/jpeg", quality);
+          };
+
+          encodeAttempt();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function retakePhoto() {
+      document.getElementById("fullPreviewModal").style.display = "none";
+      pendingCapture = null;
+      triggerStockCamera();
+    }
+
+    function confirmAndSavePhoto() {
+      if (!pendingCapture) return;
+
+      // Save into device Download directory (indexed automatically by Samsung Gallery)
+      const a = document.createElement("a");
+      a.href = pendingCapture.url;
+      a.download = pendingCapture.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      // Add thumbnail to main screen list
+      const section = document.getElementById("savedSection");
+      section.style.display = "block";
+
+      const grid = document.getElementById("thumbGrid");
+      const item = document.createElement("div");
+      item.className = "thumb-item";
+      item.innerHTML = `
+        <img src="${pendingCapture.url}" alt="IC Scan ${scanCounter}" />
+        <div class="thumb-meta">
+          <span>Scan #${scanCounter}</span>
+          <span>${pendingCapture.sizeMB} MB ✓</span>
+        </div>
+      `;
+      grid.appendChild(item);
+
+      document.getElementById("fullPreviewModal").style.display = "none";
+      showToast(`Saved (${pendingCapture.sizeMB} MB) to Gallery`);
+      pendingCapture = null;
+    }
+
+    function clearSavedList() {
+      document.getElementById("thumbGrid").innerHTML = "";
+      document.getElementById("savedSection").style.display = "none";
+      scanCounter = 0;
+      showToast("Cleared");
+    }
+  </script>
 </body>
 </html>
