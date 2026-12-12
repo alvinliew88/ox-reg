@@ -35,7 +35,6 @@
       flex-direction: column;
     }
 
-    /* Official ONEXOX Top Bar */
     .xox-navbar {
       background-color: var(--xox-yellow);
       padding: 14px 18px;
@@ -79,7 +78,6 @@
       border-radius: 999px;
     }
 
-    /* Main Content Container */
     .main-wrap {
       flex: 1;
       max-width: 540px;
@@ -91,7 +89,6 @@
       gap: 16px;
     }
 
-    /* Dealer Info Banner */
     .dealer-banner {
       background: var(--xox-card);
       border: 1px solid var(--xox-border);
@@ -116,7 +113,6 @@
       color: var(--xox-dark);
     }
 
-    /* Primary Action Card */
     .action-card {
       background: var(--xox-card);
       border: 1px solid var(--xox-border);
@@ -136,14 +132,14 @@
       font-size: 13px;
       color: var(--xox-muted);
       line-height: 1.5;
-      margin: 0 0 20px 0;
+      margin: 0 0 18px 0;
     }
 
-    /* Side-by-Side Scan & Next Buttons */
     .dual-btn-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .btn-scan {
@@ -152,15 +148,14 @@
       border: 2px solid var(--xox-dark);
       border-radius: 999px;
       padding: 15px 12px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       box-shadow: 0 3px 10px rgba(255, 221, 0, 0.4);
-      transition: transform 0.15s, background-color 0.15s;
     }
 
     .btn-scan:active {
@@ -174,28 +169,42 @@
       border: 2px solid var(--xox-dark);
       border-radius: 999px;
       padding: 15px 12px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       box-shadow: 0 3px 10px rgba(17, 24, 39, 0.18);
-      transition: transform 0.15s;
     }
 
     .btn-next:active {
       transform: scale(0.97);
     }
 
+    .btn-cam-direct {
+      width: 100%;
+      background: #F9FAFB;
+      color: var(--xox-dark);
+      border: 1.5px solid #D1D5DB;
+      border-radius: 999px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
     .icon-svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       fill: currentColor;
     }
 
-    /* Saved Scans Gallery Strip */
     .saved-section {
       background: var(--xox-card);
       border: 1px solid var(--xox-border);
@@ -258,7 +267,6 @@
       align-items: center;
     }
 
-    /* Fullscreen Photo Preview Modal with OK Button at TOP */
     #fullPreviewModal {
       display: none;
       position: fixed;
@@ -308,10 +316,6 @@
       box-shadow: 0 2px 8px rgba(255, 221, 0, 0.35);
     }
 
-    .btn-ok-top:active {
-      transform: scale(0.95);
-    }
-
     .preview-image-stage {
       flex: 1;
       display: flex;
@@ -328,7 +332,6 @@
       border-radius: 8px;
     }
 
-    /* Toast Notification */
     #toast {
       position: fixed;
       bottom: 24px;
@@ -345,17 +348,13 @@
       pointer-events: none;
       transition: opacity 0.25s;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
-    #toast.show {
-      opacity: 1;
-    }
+    #toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-  <!-- Official ONEXOX Style Header -->
   <header class="xox-navbar">
     <div class="xox-brand">
       <span class="xox-logo-badge">ONEXOX</span>
@@ -365,35 +364,42 @@
   </header>
 
   <main class="main-wrap">
-    <!-- Dealer Attribution Card -->
     <div class="dealer-banner">
       <div class="dealer-banner-label">Authorized Dealer</div>
       <div class="dealer-banner-id">MY1612 — LIEW WYE LOON</div>
     </div>
 
-    <!-- Main Action Card: Scan & Next Side-by-Side -->
     <section class="action-card">
-      <h1 class="card-heading">Document &amp; ID Scanner</h1>
+      <h1 class="card-heading">ID Document Resizer</h1>
       <p class="card-subtext">
-        Tap <strong>Scan</strong> to capture IC front &amp; back with your S25 camera (auto-resized to 60% &amp; under 2MB for Gallery). Tap <strong>Next</strong> to proceed to the official registration portal.
+        Scan ID using your <strong>S25 Stock Camera (Scan button)</strong>, then tap <strong>Pick Scan</strong> to auto-resize to <strong>60% (&lt; 2MB)</strong>. Tap <strong>Next</strong> to enter the dealer portal.
       </p>
 
-      <!-- Hidden Stock Camera Trigger -->
+      <!-- Gallery / Scanned Document Picker (No forced capture so S25 stock scans appear directly) -->
+      <input
+        type="file"
+        id="galleryPickInput"
+        accept="image/*"
+        style="display: none;"
+        onchange="processCapturedFile(this, 'gallery')"
+      />
+
+      <!-- Direct Camera Fallback -->
       <input
         type="file"
         id="stockCamInput"
         accept="image/*"
         capture="environment"
         style="display: none;"
-        onchange="processCapturedFile(this)"
+        onchange="processCapturedFile(this, 'camera')"
       />
 
       <div class="dual-btn-row">
-        <button type="button" class="btn-scan" onclick="triggerStockCamera()">
+        <button type="button" class="btn-scan" onclick="triggerGalleryPick()">
           <svg class="icon-svg" viewBox="0 0 24 24">
-            <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71z"/>
           </svg>
-          <span>Scan</span>
+          <span>Pick Scan</span>
         </button>
 
         <a href="https://onexox.my/onlinestore/dealer.php?dlr=MY1612" class="btn-next">
@@ -403,19 +409,24 @@
           </svg>
         </a>
       </div>
+
+      <button type="button" class="btn-cam-direct" onclick="triggerStockCamera()">
+        <svg class="icon-svg" viewBox="0 0 24 24">
+          <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+        </svg>
+        <span>Quick Camera Shot</span>
+      </button>
     </section>
 
-    <!-- Saved Scans Preview Strip -->
     <section class="saved-section" id="savedSection">
       <div class="saved-header">
-        <span class="saved-title">Saved in Gallery (Download Album)</span>
+        <span class="saved-title">Ready for Upload (Gallery / Download)</span>
         <button type="button" class="btn-clear-list" onclick="clearSavedList()">Clear</button>
       </div>
       <div class="thumb-grid" id="thumbGrid"></div>
     </section>
   </main>
 
-  <!-- Fullscreen Photo Preview with OK Button at Top -->
   <div id="fullPreviewModal">
     <div class="preview-top-bar">
       <button type="button" class="btn-retake" onclick="retakePhoto()">Retake</button>
@@ -431,9 +442,9 @@
 
   <script>
     let pendingCapture = null;
+    let lastSource = "gallery";
     let scanCounter = 0;
 
-    // Clear old service workers so latest version always loads
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
     }
@@ -448,15 +459,22 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
+    function triggerGalleryPick() {
+      const input = document.getElementById("galleryPickInput");
+      input.value = "";
+      input.click();
+    }
+
     function triggerStockCamera() {
       const input = document.getElementById("stockCamInput");
       input.value = "";
       input.click();
     }
 
-    function processCapturedFile(input) {
+    function processCapturedFile(input, sourceType) {
       const file = input.files && input.files[0];
       if (!file) return;
+      lastSource = sourceType;
 
       showToast("Resizing to 60% (< 2MB)...");
 
@@ -464,7 +482,6 @@
       reader.onload = function (e) {
         const img = new Image();
         img.onload = function () {
-          // Resize to 60% of original dimensions for HD clear document quality
           const scale = 0.60;
           const targetW = Math.round(img.width * scale);
           const targetH = Math.round(img.height * scale);
@@ -478,7 +495,6 @@
           ctx.imageSmoothingQuality = "high";
           ctx.drawImage(img, 0, 0, targetW, targetH);
 
-          // Guarantee output size is strictly below 2MB (target <= 1.85MB)
           const maxBytes = 1.85 * 1024 * 1024;
           let quality = 0.90;
 
@@ -493,8 +509,6 @@
                 pendingCapture = {
                   url,
                   sizeMB,
-                  width: targetW,
-                  height: targetH,
                   filename: `ONEXOX_IC_${scanCounter}_${Date.now()}.jpg`
                 };
 
@@ -518,13 +532,16 @@
     function retakePhoto() {
       document.getElementById("fullPreviewModal").style.display = "none";
       pendingCapture = null;
-      triggerStockCamera();
+      if (lastSource === "camera") {
+        triggerStockCamera();
+      } else {
+        triggerGalleryPick();
+      }
     }
 
     function confirmAndSavePhoto() {
       if (!pendingCapture) return;
 
-      // Save into device Download directory (indexed automatically by Samsung Gallery)
       const a = document.createElement("a");
       a.href = pendingCapture.url;
       a.download = pendingCapture.filename;
@@ -532,7 +549,6 @@
       a.click();
       document.body.removeChild(a);
 
-      // Add thumbnail to main screen list
       const section = document.getElementById("savedSection");
       section.style.display = "block";
 
