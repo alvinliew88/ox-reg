@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>ONEXOX 办理终端 (MY1612)</title>
+  <title>ONEXOX Dealer Portal (MY1612)</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -14,6 +14,7 @@
       --border: #27272a;
       --primary: #eab308;
       --accent: #10b981;
+      --danger: #ef4444;
       --text: #f4f4f5;
       --muted: #a1a1aa;
     }
@@ -36,7 +37,7 @@
       flex-direction: column;
     }
 
-    /* 主画面：从 dealer.php?dlr=MY1612 第一页直到最后一页 */
+    /* Main Stage: Starts from dealer.php?dlr=MY1612 all the way to the last page */
     .web-stage {
       flex: 1;
       width: 100%;
@@ -49,9 +50,26 @@
       height: 100%;
       border: none;
       display: block;
+      position: relative;
+      z-index: 2;
     }
 
-    /* 底部常驻极简相机 Add-on 工具栏 */
+    /* Fallback message behind iframe in case server blocks embedding */
+    .frame-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: #09090b;
+      color: #e4e4e7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* Bottom Persistent Camera Add-on Dock */
     .addon-dock {
       height: 68px;
       background: var(--dock-bg);
@@ -84,13 +102,13 @@
     }
 
     .dock-btn.cam-primary {
-      border-color: rgba(234, 179, 8, 0.5);
+      border-color: rgba(234, 179, 8, 0.55);
       background: rgba(234, 179, 8, 0.08);
     }
 
     .dock-btn.done {
       border-color: var(--accent);
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.16);
     }
 
     .dock-icon {
@@ -119,7 +137,7 @@
       font-weight: 700;
     }
 
-    /* 副线与照片管理抽屉 */
+    /* Supplementary & Options Drawer */
     #suppDrawer {
       display: none;
       position: fixed;
@@ -131,9 +149,9 @@
       border-radius: 16px 16px 0 0;
       padding: 16px;
       z-index: 60;
-      max-height: 70vh;
+      max-height: 72vh;
       overflow-y: auto;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85);
     }
 
     .drawer-header {
@@ -166,10 +184,319 @@
 
     .btn-row-action {
       width: 100%;
-      padding: 10px;
+      padding: 11px;
       border-radius: 8px;
       border: 1px solid #3f3f46;
       background: #27272a;
       color: #fff;
       font-size: 13px;
-      font
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Fullscreen Live Rear Camera */
+    #cameraModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 200;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cam-top {
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 2;
+    }
+
+    .cam-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #videoStream {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ic-frame-guide {
+      position: absolute;
+      width: 88%;
+      max-width: 440px;
+      aspect-ratio: 1.586 / 1;
+      border: 3px solid var(--primary);
+      border-radius: 14px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .cam-bottom {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 2;
+    }
+
+    .shutter-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #fff;
+      border: 5px solid var(--primary);
+      cursor: pointer;
+    }
+
+    .shutter-btn:active {
+      transform: scale(0.92);
+    }
+
+    #toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(24, 24, 27, 0.95);
+      color: #fff;
+      border: 1px solid var(--primary);
+      padding: 9px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 250;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div id="toast">Notice</div>
+
+<!-- Main Workspace: Loads dealer.php?dlr=MY1612 directly -->
+<div class="web-stage">
+  <div class="frame-fallback">
+    <p style="font-size:14px; color:#a1a1aa; margin-bottom:14px;">Loading ONEXOX Dealer Store (MY1612)...<br>If the screen stays blank due to browser security, open directly below:</p>
+    <a href="https://onexox.my/onlinestore/dealer.php?dlr=MY1612" target="_blank" style="background:#eab308; color:#000; padding:12px 20px; border-radius:10px; font-weight:800; text-decoration:none;">Open ONEXOX Store (MY1612)</a>
+  </div>
+  <iframe
+    id="xoxFrame"
+    src="https://onexox.my/onlinestore/dealer.php?dlr=MY1612"
+    allow="camera; microphone; geolocation; payment"
+  ></iframe>
+</div>
+
+<!-- Bottom Persistent Camera Add-on Dock -->
+<div class="addon-dock">
+  <button type="button" class="dock-btn" onclick="resetToStart()">
+    <svg class="dock-icon" style="fill:#a1a1aa;" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span class="dock-label">Home</span>
+    <span class="dock-sub">MY1612</span>
+  </button>
+
+  <button type="button" class="dock-btn cam-primary" id="btn_p_front" onclick="openLiveCam('p_front', 'XOX_Principal_Front', 'Scan Principal IC Front')">
+    <svg class="dock-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+    <span class="dock-label">IC Front</span>
+    <span class="dock-sub" id="sub_p_front">Tap &lt;2MB</span>
+  </button>
+
+  <button type="button" class="dock-btn cam-primary" id="btn_p_back" onclick="openLiveCam('p_back', 'XOX_Principal_Back', 'Scan Principal IC Back')">
+    <svg class="dock-icon" viewBox="0 0 24 24"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+    <span class="dock-label">IC Back</span>
+    <span class="dock-sub" id="sub_p_back">Tap &lt;2MB</span>
+  </button>
+
+  <button type="button" class="dock-btn" onclick="toggleSuppDrawer()">
+    <svg class="dock-icon" style="fill:#38bdf8;" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+    <span class="dock-label">Supp / More</span>
+    <span class="dock-sub" id="suppBadge">0 Lines</span>
+  </button>
+</div>
+
+<!-- Supplementary Line Drawer -->
+<div id="suppDrawer">
+  <div class="drawer-header">
+    <span style="font-weight:700; color:var(--primary); font-size:14px;">Supplementary Line ID Scan (&lt;2MB)</span>
+    <button type="button" style="background:#27272a; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-weight:600;" onclick="toggleSuppDrawer()">Close</button>
+  </div>
+  <div id="suppList"></div>
+  <button type="button" class="btn-row-action" style="border-color:var(--primary); color:var(--primary);" onclick="addSuppRow()">+ Add Supplementary Line Scan</button>
+  <button type="button" class="btn-row-action" style="color:#ef4444;" onclick="clearStatus()">Reset Scan Status</button>
+</div>
+
+<!-- Fullscreen Live Camera Viewfinder -->
+<div id="cameraModal">
+  <div class="cam-top">
+    <span id="camTitle" style="font-weight:700; color:var(--primary); font-size:15px;">Align ID Card</span>
+    <button type="button" style="background:#27272a; color:#fff; border:1px solid #3f3f46; padding:6px 12px; border-radius:8px; font-weight:600;" onclick="closeLiveCam()">Close</button>
+  </div>
+  <div class="cam-stage">
+    <video id="videoStream" autoplay playsinline></video>
+    <div class="ic-frame-guide"></div>
+  </div>
+  <div class="cam-bottom">
+    <button type="button" class="shutter-btn" onclick="captureFrame()" aria-label="Capture"></button>
+    <span style="font-size:12px; color:#a1a1aa;">Fit ID card inside yellow frame, tap white button</span>
+  </div>
+</div>
+
+<script>
+  const DEALER_URL = "https://onexox.my/onlinestore/dealer.php?dlr=MY1612";
+  let activeStream = null;
+  let currentTarget = null;
+  let suppCount = 0;
+
+  // Automatically clear old cached versions so latest update loads immediately
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then(regs => {
+      regs.forEach(r => r.unregister());
+    });
+  }
+  if ("caches" in window) {
+    caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function resetToStart() {
+    if (!confirm("Reload dealer.php?dlr=MY1612 home page for next customer?")) return;
+    document.getElementById("xoxFrame").src = DEALER_URL;
+    clearStatus();
+    showToast("Reloaded MY1612 Home");
+  }
+
+  function toggleSuppDrawer() {
+    const d = document.getElementById("suppDrawer");
+    d.style.display = d.style.display === "block" ? "none" : "block";
+  }
+
+  function addSuppRow() {
+    suppCount++;
+    const i = suppCount;
+    document.getElementById("suppBadge").textContent = `${suppCount} Line${suppCount > 1 ? 's' : ''}`;
+    const row = document.createElement("div");
+    row.className = "supp-grid";
+    row.innerHTML = `
+      <div class="mini-cam-card" id="card_s${i}_front" onclick="openLiveCam('s${i}_front', 'XOX_Supp${i}_Front', 'Scan Supp #${i} IC Front')">
+        <div style="font-size:12px; font-weight:700; color:#fff;">Supp #${i} Front</div>
+        <div style="font-size:10px; color:#a1a1aa; margin-top:3px;" id="sub_s${i}_front">Tap &lt;2MB</div>
+      </div>
+      <div class="mini-cam-card" id="card_s${i}_back" onclick="openLiveCam('s${i}_back', 'XOX_Supp${i}_Back', 'Scan Supp #${i} IC Back')">
+        <div style="font-size:12px; font-weight:700; color:#fff;">Supp #${i} Back</div>
+        <div style="font-size:10px; color:#a1a1aa; margin-top:3px;" id="sub_s${i}_back">Tap &lt;2MB</div>
+      </div>
+    `;
+    document.getElementById("suppList").appendChild(row);
+  }
+
+  async function openLiveCam(key, prefix, titleText) {
+    currentTarget = { key, prefix };
+    document.getElementById("camTitle").textContent = titleText;
+    const modal = document.getElementById("cameraModal");
+    const video = document.getElementById("videoStream");
+
+    try {
+      activeStream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: "environment" },
+          width: { ideal: 2560 },
+          height: { ideal: 1440 }
+        },
+        audio: false
+      });
+      video.srcObject = activeStream;
+      modal.style.display = "flex";
+    } catch (err) {
+      alert("Camera access denied. Please allow camera permission in browser settings.\n" + err.message);
+    }
+  }
+
+  function closeLiveCam() {
+    if (activeStream) {
+      activeStream.getTracks().forEach(track => track.stop());
+      activeStream = null;
+    }
+    document.getElementById("cameraModal").style.display = "none";
+  }
+
+  function captureFrame() {
+    if (!currentTarget) return;
+    const video = document.getElementById("videoStream");
+    const canvas = document.createElement("canvas");
+    const w = video.videoWidth || 1920;
+    const h = video.videoHeight || 1080;
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, w, h);
+
+    const { key, prefix } = currentTarget;
+    closeLiveCam();
+    showToast("Compressing HD image under 2MB...");
+
+    const maxBytes = 1.85 * 1024 * 1024;
+    let q = 0.92;
+    const attempt = () => {
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        if (blob.size <= maxBytes || q <= 0.45) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${prefix}_${Date.now()}.jpg`;
+          a.click();
+
+          const mb = (blob.size / (1024 * 1024)).toFixed(2);
+          const btnEl = document.getElementById("btn_" + key);
+          if (btnEl) btnEl.classList.add("done");
+          const cardEl = document.getElementById("card_" + key);
+          if (cardEl) cardEl.classList.add("done");
+          const subEl = document.getElementById("sub_" + key);
+          if (subEl) subEl.textContent = `Saved ✓ ${mb}MB`;
+
+          showToast(`Saved to Download (${mb} MB)`);
+        } else {
+          q -= 0.08;
+          attempt();
+        }
+      }, "image/jpeg", q);
+    };
+    attempt();
+  }
+
+  function clearStatus() {
+    ["p_front", "p_back"].forEach(k => {
+      const btn = document.getElementById("btn_" + k);
+      if (btn) btn.classList.remove("done");
+      const sub = document.getElementById("sub_" + k);
+      if (sub) sub.textContent = "Tap <2MB";
+    });
+    document.getElementById("suppList").innerHTML = "";
+    suppCount = 0;
+    document.getElementById("suppBadge").textContent = "0 Lines";
+  }
+</script>
+</body>
+</html>
