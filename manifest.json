@@ -1,6 +1,6 @@
 {
-  "name": "ONEXOX 快速代办注册 (MY1612)",
-  "short_name": "XOX代办",
+  "name": "ONEXOX Dealer Portal (MY1612)",
+  "short_name": "ONEXOX MY1612",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#000000",
